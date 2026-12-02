@@ -1,6 +1,6 @@
 Package: growthcleanr
 Title: Data Cleaner for Anthropometric Measurements
-Version: 3.0.0
+Version: 3.0.1
 Authors@R: c(
     person("Carrie", "Daymont", email = "cdaymont@pennstatehealth.psu.edu", role = c("cre", "aut", "cph")),
     person("Robert W", "Grundmeier", role = "aut"),
@@ -63,7 +63,7 @@ Suggests: argparser (>= 0.6), knitr (>= 1.29), rmarkdown (>= 2.3),
 VignetteBuilder: knitr
 RoxygenNote: 7.3.3
 NeedsCompilation: no
-Packaged: 2026-11-08 14:43:49 UTC; carriedaymont
+Packaged: 2026-12-02 15:21:42 UTC; carriedaymont
 Author: Carrie Daymont [cre, aut, cph],
   Robert W Grundmeier [aut],
   Jeffrey Miller [aut],
@@ -109,4 +109,4 @@ Author: Carrie Daymont [cre, aut, cph],
   Ronald Williams [sad]
 Maintainer: Carrie Daymont <cdaymont@pennstatehealth.psu.edu>
 Repository: CRAN
-Date/Publication: 2026-11-08 21:20:10 UTC
+Date/Publication: 2026-12-02 17:10:02 UTC

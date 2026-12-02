@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
 <title>Output: the cleangrowth() return value</title>
 
@@ -237,7 +237,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 <h1 class="title toc-ignore">Output: the cleangrowth() return value</h1>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -504,12 +504,15 @@ catalog and Detailed→Summary crosswalk:
 <div id="unit_error_range-on-by-default-set-unit_error_range-false-to-omit" class="section level2">
 <h2>2. <code>unit_error_range</code> (on by default; set
 <code>unit_error_range = FALSE</code> to omit)</h2>
-<p>Informational only — never affects <code>exclude</code> and is not in
-<code>exclude.levels</code>. <strong>Not</strong> included in
-<code>full_detail</code>; it has its own default-on switch. Real values
-from people with atypical growth (for example, extremely premature
-infants, severe obesity, some medical conditions) can fall in the
-unit-error range.</p>
+<p>Informational — the column itself never affects <code>exclude</code>
+and is not in <code>exclude.levels</code>, although the same unit-error
+check is one input to Evil Twins (Child Step 9, Adult Step 9Wa), where
+it can affect which value is excluded (see
+<code>vignette(&quot;algorithm-functions&quot;)</code>). <strong>Not</strong>
+included in <code>full_detail</code>; it has its own default-on switch.
+Real values from people with atypical growth (for example, extremely
+premature infants, severe obesity, some medical conditions) can fall in
+the unit-error range.</p>
 <table>
 <colgroup>
 <col width="33%" />

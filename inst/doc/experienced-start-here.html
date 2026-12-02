@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
 <title>Start here: Experienced users</title>
 
@@ -339,7 +339,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 <h1 class="title toc-ignore">Start here: Experienced users</h1>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -1219,8 +1219,15 @@ swap detection were removed from the algorithm, so these prior codes no
 longer occur: <code>Unit-Error-High</code>, <code>Unit-Error-Low</code>,
 <code>Unit-Error-Possible</code>, <code>Swapped-Measurements</code>. (An
 informational <code>unit_error_range</code> output column flags values
-consistent with a unit error, but the algorithm no longer corrects or
-excludes on that basis.)</p>
+consistent with a unit error. For the most part, possible unit error
+evaluation is not used as a component of exclusion decisions. However,
+evaluation of whether a value is in the unit error range is used in the
+child Evil Twins step (Child Step 9). Note that the logic used for the
+<code>unit_error_range</code> column is different from the unit error
+identification and correction logic that was used in earlier versions of
+growthcleanr for pediatric data. The version 3 child algorithm does not
+use the old unit error logic, does not specifically exclude values as
+unit errors, and does not attempt to correct any unit errors.)</p>
 </div>
 <div id="new-codes" class="section level2">
 <h2>New codes</h2>
@@ -1461,8 +1468,8 @@ overview</a>.</li>
 driver</a>.</li>
 <li>Expanded technical documentation; see
 <code>browseVignettes(&quot;growthcleanr&quot;)</code>.</li>
-<li>A new vignette describes how AI assistance was used in growthcleanr
-development (<code>vignette(&quot;ai-role&quot;)</code>).</li>
+<li>A new vignette describes the role of large language models (LLMs) in
+growthcleanr version 3 (<code>vignette(&quot;llm-role&quot;)</code>).</li>
 <li>More guidance is in progress; see “Documentation in progress” in
 <code>vignette(&quot;new-start-here&quot;)</code>.</li>
 </ul>

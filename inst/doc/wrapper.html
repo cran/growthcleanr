@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
 <title>Technical reference: the cleangrowth() pipeline</title>
 
@@ -340,7 +340,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Technical reference: the cleangrowth()
 pipeline</h1>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -500,9 +500,10 @@ algorithm does not use WHO/CDC z-scores; it works with raw measurements
 and BMI, plus a small embedded NHANES CSD reference used only in Evil
 Twins and the unit-error range.</p>
 <p><strong><em>Dual z-scores for prematurity correction:</em></strong>
-For child subjects whose data are consistent with prematurity or SGA, a
-corrected z-score (<code>sd.corr</code>) is calculated using
-gestational-age reference values (see <a href="#ga-reference-values">Gestational-age reference values</a>).
+For child subjects whose data are consistent with prematurity or
+small-for-gestational age (SGA) and who receive an assigned gestational
+age for cleaning purposes, a corrected z-score (<code>sd.corr</code>) is
+calculated using gestational-age reference values (see <a href="#ga-reference-values">Gestational-age reference values</a>).
 Corrected z-scores are used as an extra check to prevent exclusion of
 values that are plausible for a baby with very low birth weight. See the
 Child Step 2b section below for the full GA-correction logic.</p>
@@ -1048,17 +1049,18 @@ default handling, the same as in long input with
 <code>length.adjust = FALSE</code>; submit long input for the fact-4
 reconciliation.</p>
 <p><strong>6. Gestational-age-corrected children between chronological
-age 2 and corrected age 2.</strong> For a subject whose gestational-age
-correction applies (Child Step 2b; not reverted by the corroboration
-check), a height row with chronological age ≥ 2 years and corrected age
-&lt; 2 years (the “GA window”; on whole days,
-<code>agedays &gt;= 730</code> and <code>cagedays &lt; 730</code>) is
-scored against two references that expect different measurement methods:
-the uncorrected z-score (<code>sd.orig</code>, chronological age)
-against the standing-height reference, and the corrected z-score
-(corrected age) against the recumbent-length reference. growthcleanr
-uses one offset, 0.7 cm, for both references and for
-<code>length.adjust</code>.</p>
+age 2 and corrected age 2.</strong> For a subject whose data are
+consistent with prematurity or small-for-gestational age (SGA) and who
+receives an assigned gestational age for cleaning purposes (Child Step
+2b; correction not reverted by the corroboration check), a height row
+with chronological age ≥ 2 years and corrected age &lt; 2 years (the “GA
+window”; on whole days, <code>agedays &gt;= 730</code> and
+<code>cagedays &lt; 730</code>) is scored against two references that
+expect different measurement methods: the uncorrected z-score
+(<code>sd.orig</code>, chronological age) against the standing-height
+reference, and the corrected z-score (corrected age) against the
+recumbent-length reference. growthcleanr uses one offset, 0.7 cm, for
+both references and for <code>length.adjust</code>.</p>
 <ul>
 <li><strong>Default (<code>length.adjust = FALSE</code>): the
 measurement method is presumed to follow corrected age.</strong> Most
@@ -3331,8 +3333,9 @@ consistent with a metric/imperial unit-conversion error AND it is
 outside the plausible z = −3..+3 band; <code>FALSE</code> for the
 non-evaluable codes (<code>Exclude-Missing-Info</code>,
 <code>Exclude-Not-GC-Param</code>,
-<code>Exclude-HC-Out-of-Range</code>). Never affects
-<code>exclude</code> and is not in <code>exclude.levels</code>.
+<code>Exclude-HC-Out-of-Range</code>). The column never affects
+<code>exclude</code> and is not in <code>exclude.levels</code>; the same
+check is one input to Evil Twins (Child Step 9, Adult Step 9Wa).
 <strong>Present by default</strong>
 (<code>unit_error_range = TRUE</code>); omit with
 <code>unit_error_range = FALSE</code>. Child zn3/zp3 from
@@ -3851,8 +3854,8 @@ the z-scores are for child rows only.</td>
 <td>Output</td>
 <td>If <code>TRUE</code> (default), adds the informational
 <code>unit_error_range</code> logical column (metric/imperial unit-error
-magnitude flag; never affects <code>exclude</code>). Set
-<code>FALSE</code> to omit.</td>
+magnitude flag; the column itself never affects <code>exclude</code>).
+Set <code>FALSE</code> to omit.</td>
 </tr>
 <tr class="even">
 <td><code>mean_ht</code></td>

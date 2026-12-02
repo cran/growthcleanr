@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
 <title>Configuration: arguments and thresholds</title>
 
@@ -238,7 +238,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <h1 class="title toc-ignore">Configuration: arguments and
 thresholds</h1>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -839,12 +839,13 @@ explicitly).</td>
 <td>Add informational <code>unit_error_range</code> logical column. TRUE
 when a value’s magnitude is consistent with a metric/imperial
 unit-conversion error AND it is outside the plausible z = −3 to +3 band.
-Never affects <code>exclude</code>; not in <code>exclude.levels</code>.
-Child zn3/zp3 from <code>child_z3_reference.csv.gz</code>; adult from
-the embedded NHANES CSD reference. Also drives a soft warning when &gt;
-20% of a parameter group’s cleaned values are flagged (whole column may
-be in the wrong unit). Set FALSE to omit the column (and the
-warning).</td>
+The column never affects <code>exclude</code> and is not in
+<code>exclude.levels</code>; the same check is one input to Evil Twins
+(Child Step 9, Adult Step 9Wa). Child zn3/zp3 from
+<code>child_z3_reference.csv.gz</code>; adult from the embedded NHANES
+CSD reference. Also drives a soft warning when &gt; 20% of a parameter
+group’s cleaned values are flagged (whole column may be in the wrong
+unit). Set FALSE to omit the column (and the warning).</td>
 </tr>
 <tr class="even">
 <td><code>display_gc_id</code></td>

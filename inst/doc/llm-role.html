@@ -12,9 +12,9 @@
 
 <meta name="author" content="Carrie Daymont" />
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
-<title>Use of AI assistance in growthcleanr development</title>
+<title>Role of large language models (LLMs) in development of growthcleanr version 3</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -237,10 +237,10 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 
-<h1 class="title toc-ignore">Use of AI assistance in growthcleanr
-development</h1>
+<h1 class="title toc-ignore">Role of large language models (LLMs) in
+development of growthcleanr version 3</h1>
 <h4 class="author">Carrie Daymont</h4>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -250,23 +250,19 @@ development</h1>
 Publicly released software has been available since 2017, and it has
 been available on CRAN since 2022. Algorithm and software development
 has been led by me (Carrie Daymont) with many crucial contributions from
-collaborators. Since November 2025, I have used generative AI
-(specifically Claude large language models (LLMs) by Anthropic) to
-improve growthcleanr software. Below I describe in more detail how AI
-was used so that users can judge for themselves how it bears on their
-own use of the package. I take responsibility for the algorithm,
-software, and documentation. However, the algorithm is long and complex,
-and I anticipate that there will be bugs and errors in documentation, as
-there have been with all releases prior to use of LLMs.</p>
+collaborators. Since November 2025, I have used Claude large language
+models (LLMs) by Anthropic to improve growthcleanr software during
+development of version 3. Below I describe in more detail how LLMs were
+used so that users can judge for themselves how this bears on their own
+use of the package. I take responsibility for the algorithm, software,
+and documentation. However, the algorithm is long and complex, and I
+anticipate that there will be bugs and errors in documentation, as there
+were in all releases before LLMs were used.</p>
 </div>
-<div id="generative-vs-predictive-ai" class="section level2">
-<h2>Generative vs predictive AI</h2>
-<p>Note that this document is about the use of generative AI to improve
-growthcleanr. The growthcleanr algorithm does not involve any predictive
-AI. If desired, one could implement the algorithm logic with a
-scientific calculator, the reference datasets, and a lot of scratch
-paper. However, it would take hours to evaluate a single patient with
-many measurements.</p>
+<div id="specific-models" class="section level2">
+<h2>Specific models</h2>
+<p>Claude Opus 5.5, Claude Sonnet 5.5, and earlier versions of Opus and
+Sonnet were used in development of version 3.</p>
 </div>
 <div id="data-security" class="section level2">
 <h2>Data security</h2>
@@ -278,7 +274,7 @@ weight values and several days subtracted from all ages).</p>
 </div>
 <div id="concepts" class="section level2">
 <h2>Concepts</h2>
-<p>The document discusses three important related concepts:</p>
+<p>This document discusses three important related concepts:</p>
 <ol style="list-style-type: decimal">
 <li><p>The algorithm specifications are the rules that define what the
 algorithm should do. I refer to the specifications below as the
@@ -302,31 +298,32 @@ related files.</p></li>
 contributions along the way from collaborators. The logic is grounded in
 clinical knowledge of typical and atypical growth, of how measurements
 are taken, and in the frequency of growth patterns in studied datasets.
-Much of the logic was developed before current LLMs existed. AI has been
-primarily involved in algorithm implementation and software development,
-but it has also provided some comments or suggestions for improving the
-logic, some of which were ultimately incorporated into the current
-logic. Specifically, AI provided a large amount of assistance choosing
-specific methods for smoothing the data for recentering medians, with my
-direction regarding choice of data and the degree of smoothing at
-specific ages.</p>
+Much of the logic was developed before current LLMs existed. LLMs have
+primarily been used for algorithm implementation and software and
+documentation development, but they have also provided some comments or
+suggestions for improving the logic, some of which were ultimately
+incorporated into the current logic. Specifically, LLMs provided a large
+amount of assistance choosing specific methods for smoothing the data
+for recentering medians, with my direction regarding choice of data and
+the degree of smoothing at specific ages.</p>
 </div>
 <div id="implementation" class="section level2">
 <h2>Implementation</h2>
 <p>Until February 2026, I implemented growthcleanr logic in Stata.
 Multiple people over the years have contributed to converting it to R
 and maintaining the R version. I never had time to develop the R skills
-to implement the complex logic in R, and certainly not to debug it well
-or optimize efficiency. In November 2025, I started working with Claude
-to reconcile the Stata and R versions, which surfaced multiple bugs and
-opportunities for improvement. In February 2026, I deprecated the Stata
-version. Since then, Claude has implemented logic changes in the R code
-with my close supervision. Claude has also suggested and implemented
-multiple improvements in efficiency, which have cut runtime by more than
-half for many datasets. Modifying growthcleanr has proven incredibly
-time consuming, even for skilled programmers who are experienced in
-working with growth data. Many of the improvements to growthcleanr in
-this release would not be possible without the use of LLMs.</p>
+required to implement the complex logic in R, and certainly not to debug
+it well or optimize efficiency. In November 2025, I started working with
+Claude to reconcile the Stata and R versions, which surfaced multiple
+bugs and opportunities for improvement. In February 2026, I deprecated
+the Stata version. Since then, Claude has implemented logic changes in
+the R code with my close supervision. Claude has also suggested and
+implemented multiple improvements in efficiency, which have cut runtime
+by more than half for many datasets. Modifying growthcleanr has proven
+extremely time consuming, even for skilled programmers who are
+experienced in working with growth data. Many of the improvements to
+growthcleanr in this release would not be possible without the use of
+LLMs.</p>
 </div>
 <div id="testing" class="section level2">
 <h2>Testing</h2>
@@ -344,11 +341,11 @@ testing on real-world data in a different environment.</p>
 <p>I did not review most of this code in detail. My knowledge of R is
 not strong enough for line-by-line review to be a meaningful check.
 Confidence that the code does what the logic specifies comes instead
-from careful specification and testing the code’s behavior against the
-rules I set using a variety of datasets. Claude ran many of these tests
-using synthetic data for my review, but I also separately tested the
-algorithm in deidentified real-world data. A reasonable concern about
-large language models is that they can produce code, or text, that looks
+from careful, detailed specification and testing the code’s behavior
+against the rules I set using a variety of datasets. Claude ran many of
+these tests using synthetic data for my review, but I also separately
+tested the algorithm in deidentified real-world data. A reasonable
+concern about LLMs is that they can produce code, or text, that looks
 correct but is not. I cannot eliminate this risk but have mitigated it
 using independent logic development (mine), extensive testing against
 specified behavior, review of the documentation by myself or
@@ -365,8 +362,8 @@ which were developed by contributors and reviewed by me. The
 documentation is extensive. I have spot-checked but not directly
 reviewed inline comments in the code. The vignettes and other public
 documentation have been reviewed in detail by myself or a collaborator
-close to the time of release, although some edits have been made since
-those full reviews as minor code modifications were made.</p>
+close to the time of release, although some code and documentation edits
+have been made since that full review.</p>
 </div>
 <div id="responsibility-transparency-and-limitations" class="section level2">
 <h2>Responsibility, transparency, and limitations</h2>

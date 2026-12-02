@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
-<meta name="date" content="2026-11-08" />
+<meta name="date" content="2026-12-02" />
 
 <title>Example scripts</title>
 
@@ -339,7 +339,7 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 <h1 class="title toc-ignore">Example scripts</h1>
-<h4 class="date">2026-11-08</h4>
+<h4 class="date">2026-12-02</h4>
 
 
 
@@ -804,6 +804,22 @@ be set between 18 and 20) and how strict the adult algorithm is
 (<code>adult_permissiveness</code>, default <code>&quot;looser&quot;</code> – in
 general, <code>looser</code>/<code>loosest</code> flag fewer values and
 <code>tighter</code>/<code>tightest</code> flag more).</p>
+<p><strong>Choosing <code>adult_cutpoint</code>.</strong> The child
+algorithm is designed primarily for people who are still growing in
+height, and the adult algorithm primarily for people who are no longer
+growing, although each can accommodate continued growth or its absence
+to some extent. Growth in height can stop in the later teenage years or
+the early twenties, so for a population there is no ideal age at which
+to switch from the child to the adult algorithm.
+<code>adult_cutpoint</code> defaults to 20 years because the CDC growth
+reference extends through age 20, which improves the assessment of
+people aged 18 to 20 who are still growing. However, the two algorithms
+are not yet integrated, and it is best to clean all of a person’s
+measurements with one algorithm when possible. Therefore, for some
+studies, it is more important to have continuity of growth assessment
+from age 18 years onward. For example, in a study of adults that
+includes some people as young as 18 years, use
+<code>adult_cutpoint = 18</code>.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">library</span>(growthcleanr)</span>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="st">&quot;my_growth_data.csv&quot;</span>)</span>
@@ -875,6 +891,36 @@ computed for ages 2-19 years only. See
 <code>param_coding</code> settings in <code>cleangrowth()</code>, give
 <code>longwide()</code> the same settings.</p>
 </details>
+</div>
+<div id="recording-what-you-ran" class="section level1">
+<h1>Recording what you ran</h1>
+<p>To describe your cleaning in a methods section, or to repeat it
+later, save a record of the run with your results:</p>
+<ul>
+<li><strong>Your script, including the <code>cleangrowth()</code>
+call.</strong> Settings you leave out take the defaults of the installed
+version, so the call is complete only together with the version.</li>
+<li><strong>The growthcleanr version:</strong>
+<code>packageVersion(&quot;growthcleanr&quot;)</code> and whether you installed
+from CRAN or GitHub. If you installed from GitHub, also record the
+commit, because installs from different commits can have the same
+version number:
+<code>packageDescription(&quot;growthcleanr&quot;)$RemoteSha</code>.</li>
+<li><strong>Your R session:</strong> <code>sessionInfo()</code> lists
+the R version and the versions of other packages.</li>
+<li><strong>Console messages (optional).</strong> A few details appear
+only in warnings, such as an adjusted <code>adult_cutpoint</code>,
+generated <code>id</code> values, or rows set aside before cleaning.
+Saving the console output can help if you need these later.</li>
+<li><strong>A custom recentering table, if you used one.</strong> Most
+users use the built-in table and need nothing extra. If you passed your
+own table to <code>sd.recenter</code>, save it, because the call records
+only its name.</li>
+</ul>
+<p>Settings that change how growthcleanr runs but not its results don’t
+need to be reported: <code>parallel</code>, <code>cores</code>,
+<code>batch_size</code>, the checkpoint settings, and
+<code>quietly</code>.</p>
 </div>
 
 
